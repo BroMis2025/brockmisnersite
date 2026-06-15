@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Apply — Free 14-Day AI Search & Local SEO Build</title>
+
+<!--
+  ============================================================
+  HOW TO PUT THIS LIVE
+  1. Edit SLOTS_REMAINING below to control the scarcity counter.
+  2. The form posts to /api/leads, which stores the lead in Supabase and sends email from Vercel.
+  3. Host anywhere (drop on Vercel, or embed the <body> into a brockmisner.com page).
+  Submissions arrive as JSON with every field below. Triage them green/yellow/red
+  on your kanban board — the applicant never sees a triage result, just a thank-you.
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#0F1622; --ink-2:#0A0E16; --panel:#18212F; --field:#1E2838;
+    --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.14);
+    --amber:#FFB23E; --amber-deep:#E8941C; --teal:#38D9B5;
+    --text:#EDF1F7; --muted:#94A2B6; --muted-2:#677589;
+    --err:#FF6B6B;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --mono:"Space Mono",ui-monospace,monospace;
+    --body:"Inter",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--ink); color:var(--text); font-family:var(--body);
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(var(--line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:46px 46px;
+    background-position:center top;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:radial-gradient(120% 80% at 50% -10%,rgba(255,178,62,.10),transparent 60%),
+               radial-gradient(100% 60% at 50% 120%,rgba(56,217,181,.06),transparent 60%);
+  }
+  .wrap{position:relative; z-index:1; max-width:680px; margin:0 auto; padding:34px 20px 80px}
+
+  /* ---- header ---- */
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);
+    box-shadow:0 0 0 0 rgba(255,178,62,.6); animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,178,62,.55)}70%{box-shadow:0 0 0 9px rgba(255,178,62,0)}100%{box-shadow:0 0 0 0 rgba(255,178,62,0)}}
+
+  h1{
+    font-family:var(--display); font-weight:700; line-height:1.04;
+    font-size:clamp(30px,7vw,46px); letter-spacing:-.02em; margin:0 0 18px;
+  }
+  h1 .hi{color:var(--amber)}
+  .lede{font-size:clamp(15px,2.3vw,17px); color:var(--muted); max-width:60ch; margin:0 0 26px}
+  .lede b{color:var(--text); font-weight:600}
+
+  .readout{
+    display:inline-flex; align-items:center; gap:14px; font-family:var(--mono);
+    background:var(--ink-2); border:1px solid var(--line-2); border-radius:10px;
+    padding:12px 16px; margin-bottom:38px; font-size:13px;
+  }
+  .readout .lbl{color:var(--muted-2); letter-spacing:.12em; text-transform:uppercase; font-size:11px}
+  .readout .num{color:var(--amber); font-weight:700; font-size:18px}
+  .readout .bar{display:flex; gap:5px}
+  .readout .pip{width:10px;height:18px;border-radius:2px;background:var(--field);border:1px solid var(--line-2)}
+  .readout .pip.lit{background:var(--amber);border-color:var(--amber);box-shadow:0 0 10px rgba(255,178,62,.4)}
+
+  /* ---- form ---- */
+  fieldset{border:0;margin:0 0 30px;padding:0}
+  legend{
+    font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--muted-2); padding:0; margin-bottom:16px; display:flex; align-items:center; gap:12px; width:100%;
+  }
+  legend::after{content:"";flex:1;height:1px;background:var(--line)}
+  .field{margin-bottom:18px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:520px){.row{grid-template-columns:1fr}}
+  label.q{display:block; font-family:var(--display); font-weight:500; font-size:15px; margin-bottom:8px; color:var(--text)}
+  label.q .opt{color:var(--muted-2); font-weight:400; font-family:var(--body); font-size:13px}
+  .hint{font-size:13px;color:var(--muted-2);margin:-2px 0 8px}
+
+  input,select,textarea{
+    width:100%; background:var(--field); border:1px solid var(--line-2); border-radius:9px;
+    color:var(--text); font-family:var(--body); font-size:15px; padding:13px 14px; outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  textarea{resize:vertical;min-height:84px}
+  select{appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%2394A2B6' stroke-width='1.6'/></svg>");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+  input::placeholder,textarea::placeholder{color:var(--muted-2)}
+  input:focus,select:focus,textarea:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,178,62,.15)}
+  input.bad,select.bad,textarea.bad{border-color:var(--err)}
+  .msg{display:none;color:var(--err);font-size:12.5px;margin-top:6px}
+  .msg.show{display:block}
+
+  /* the pre-frame question gets emphasis */
+  .keyq{background:var(--panel);border:1px solid var(--line-2);border-radius:12px;padding:18px 18px 6px;position:relative}
+  .keyq::before{content:"THE ONE THAT MATTERS";position:absolute;top:-9px;left:16px;background:var(--amber);color:#1a1206;
+    font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.12em;padding:2px 8px;border-radius:4px}
+
+  .check{display:flex;gap:12px;align-items:flex-start;background:var(--field);border:1px solid var(--line-2);
+    border-radius:9px;padding:14px;cursor:pointer}
+  .check input{width:20px;height:20px;flex:none;accent-color:var(--amber);margin-top:1px}
+  .check span{font-size:14px;color:var(--muted)}
+
+  button.submit{
+    width:100%; margin-top:8px; background:var(--amber); color:#1a1206; border:0; border-radius:10px;
+    font-family:var(--display); font-weight:700; font-size:17px; letter-spacing:-.01em; padding:17px;
+    cursor:pointer; transition:transform .08s, background .15s;
+  }
+  button.submit:hover{background:#FFC161}
+  button.submit:active{transform:translateY(1px)}
+  button.submit:disabled{opacity:.6;cursor:not-allowed}
+  .fineprint{text-align:center;font-size:12.5px;color:var(--muted-2);margin-top:14px;font-family:var(--mono)}
+  .hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+
+  /* success / error states */
+  .state{display:none;text-align:center;padding:50px 10px}
+  .state.show{display:block}
+  .state .mark{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 22px;
+    border:2px solid var(--amber);font-size:30px;color:var(--amber)}
+  .state h2{font-family:var(--display);font-size:26px;margin:0 0 12px;letter-spacing:-.02em}
+  .state p{color:var(--muted);max-width:46ch;margin:0 auto 6px}
+  .state .retry{margin-top:20px;background:none;border:1px solid var(--line-2);color:var(--text);
+    font-family:var(--body);padding:11px 20px;border-radius:8px;cursor:pointer}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ THE FORM ============ -->
+  <div id="formview">
+    <div class="eyebrow"><span class="dot"></span>Free Build · [Month] · 5 Businesses Only</div>
+    <h1>Two weeks of AI search &amp; local SEO, <span class="hi">on me.</span></h1>
+    <p class="lede">I'll personally build the foundation that gets your business found in Google Maps and AI search — audit, optimization, the works — <b>free for 14 days.</b> You'll watch the leading indicators start moving and get the full roadmap. No catch: I do this because when it works, most businesses want me to keep going. It's not for everyone. Apply below and I'll tell you straight if you're a fit.</p>
+
+    <div class="readout" aria-label="Slots remaining this month">
+      <span class="lbl">Slots left</span>
+      <span class="num" id="slotNum">03</span>
+      <span class="bar" id="slotBar"></span>
+    </div>
+
+    <form id="app" novalidate>
+      <div class="hp" aria-hidden="true">
+        <label for="company_url">Company URL</label>
+        <input id="company_url" name="company_url" tabindex="-1" autocomplete="off">
+      </div>
+      <fieldset>
+        <legend>Your business</legend>
+        <div class="row">
+          <div class="field">
+            <label class="q" for="biz">Business name</label>
+            <input id="biz" name="business_name" autocomplete="organization" required>
+            <div class="msg">Need your business name.</div>
+          </div>
+          <div class="field">
+            <label class="q" for="site">Website</label>
+            <input id="site" name="website" inputmode="url" placeholder="yourbusiness.com" required>
+            <div class="msg">Add your site (or "none yet").</div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="q" for="what">What do you do, and where?</label>
+          <div class="hint">e.g. "HVAC repair — Fort Lauderdale &amp; Broward County"</div>
+          <input id="what" name="industry_area" required>
+          <div class="msg">Tell me your trade and service area.</div>
+        </div>
+        <div class="field">
+          <label class="q" for="gbp">Google Business Profile link <span class="opt">— or "don't have one yet"</span></label>
+          <input id="gbp" name="gbp" placeholder="Paste the Maps link, or type: none yet" required>
+          <div class="msg">Paste your Maps link, or write "none yet".</div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>The numbers</legend>
+        <div class="row">
+          <div class="field">
+            <label class="q" for="leads">Leads/calls from Google now — monthly</label>
+            <select id="leads" name="leads_per_month" required>
+              <option value="" disabled selected>Select…</option>
+              <option>0–10</option><option>11–30</option><option>31–75</option><option>75+</option><option>Not sure</option>
+            </select>
+            <div class="msg">Pick a range.</div>
+          </div>
+          <div class="field">
+            <label class="q" for="value">What's a new customer worth?</label>
+            <select id="value" name="customer_value" required>
+              <option value="" disabled selected>Select…</option>
+              <option>Under $500</option><option>$500 – $2,000</option><option>$2,000 – $10,000</option><option>$10,000+</option>
+            </select>
+            <div class="msg">Pick a typical job or case value.</div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Fit</legend>
+        <div class="field">
+          <label class="q" for="contract">Under contract with an SEO/marketing agency right now?</label>
+          <select id="contract" name="under_contract" required>
+            <option value="" disabled selected>Select…</option>
+            <option>No</option><option>Yes</option><option>Just left one</option>
+          </select>
+          <div class="msg">Let me know.</div>
+        </div>
+
+        <div class="field keyq">
+          <label class="q" for="budget">If the indicators move and you want to keep the momentum, ongoing management runs roughly <b style="color:var(--amber)">$2,500–$4,000/mo</b> depending on your market. Could you invest in that — <span class="opt">if it's working?</span></label>
+          <select id="budget" name="budget_intent" required>
+            <option value="" disabled selected>Select…</option>
+            <option>Yes — if it's working, I can</option>
+            <option>Maybe — depends what I see</option>
+            <option>Not right now</option>
+          </select>
+          <div class="msg">This one's required — straight answers only, both ways.</div>
+        </div>
+
+        <div class="field">
+          <label class="q" for="why">Why are you looking at this now?</label>
+          <textarea id="why" name="why_now" placeholder="What's prompting it — a slow season, a competitor outranking you, AI search eating your clicks?" required></textarea>
+          <div class="msg">A sentence or two is plenty.</div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>You</legend>
+        <div class="row">
+          <div class="field">
+            <label class="q" for="name">Your name</label>
+            <input id="name" name="contact_name" autocomplete="name" required>
+            <div class="msg">Need your name.</div>
+          </div>
+          <div class="field">
+            <label class="q" for="role">Your role</label>
+            <input id="role" name="role" placeholder="Owner, GM, marketing…" required>
+            <div class="msg">Your role, please.</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label class="q" for="email">Email</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
+            <div class="msg">A valid email, so I can reach you.</div>
+          </div>
+          <div class="field">
+            <label class="q" for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+            <div class="msg">Best number for the fit call.</div>
+          </div>
+        </div>
+      </fieldset>
+
+      <label class="check" for="ack">
+        <input type="checkbox" id="ack" name="acknowledge_cap" required>
+        <span>I understand only <b style="color:var(--text)">5 businesses</b> are accepted this month, it's first-come, and Brock reviews every application personally.</span>
+      </label>
+      <div class="msg" id="ackMsg" style="margin-bottom:8px">Tick the box to apply.</div>
+
+      <button type="submit" class="submit" id="go">Apply for a Free Build →</button>
+      <div class="fineprint">No card. No obligation. Reviewed within 24 hours.</div>
+    </form>
+  </div>
+
+  <!-- ============ SUCCESS ============ -->
+  <div class="state" id="ok">
+    <div class="mark">✓</div>
+    <h2>You're in the queue.</h2>
+    <p>I review every application personally — you'll hear back within 24 hours on whether you're a fit for one of the five slots.</p>
+    <p style="font-family:var(--mono);font-size:13px;color:var(--amber);margin-top:14px">Check your email. If you're a fit, the build starts fast.</p>
+  </div>
+
+  <!-- ============ ERROR ============ -->
+  <div class="state" id="fail">
+    <div class="mark" style="border-color:var(--err);color:var(--err)">!</div>
+    <h2>That didn't send.</h2>
+    <p>Something on my end hiccuped. Your answers are still here — hit retry, and if it keeps failing, email brock directly.</p>
+    <button class="retry" id="retry">Retry</button>
+  </div>
+
+</div>
+
+<script>
+  /* ===== CONFIG — EDIT THESE ===== */
+  const SLOTS_TOTAL = 5;
+  const SLOTS_REMAINING = 3;                 // update as you fill spots
+  const SUBMIT_ENDPOINT = "/api/leads";
+  // The Vercel API route stores the lead in Supabase and sends notification email.
+
+  /* ===== scarcity readout ===== */
+  document.getElementById('slotNum').textContent = String(SLOTS_REMAINING).padStart(2,'0');
+  const bar = document.getElementById('slotBar');
+  for(let i=0;i<SLOTS_TOTAL;i++){
+    const p=document.createElement('span'); p.className='pip'+(i<SLOTS_REMAINING?' lit':''); bar.appendChild(p);
+  }
+
+  /* ===== validation + submit ===== */
+  const form=document.getElementById('app');
+  const go=document.getElementById('go');
+
+  function fieldError(el,bad){
+    el.classList.toggle('bad',bad);
+    const m=el.closest('.field')?.querySelector('.msg')||document.getElementById('ackMsg');
+    if(m) m.classList.toggle('show',bad);
+  }
+  function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+
+  function validate(){
+    let ok=true;
+    form.querySelectorAll('input[required],select[required],textarea[required]').forEach(el=>{
+      let bad=false;
+      if(el.type==='checkbox') bad=!el.checked;
+      else if(el.type==='email') bad=!validEmail(el.value.trim());
+      else bad=!el.value.trim();
+      fieldError(el,bad); if(bad) ok=false;
+    });
+    return ok;
+  }
+
+  form.querySelectorAll('input,select,textarea').forEach(el=>{
+    el.addEventListener('input',()=>el.classList.contains('bad')&&fieldError(el,false));
+  });
+
+  function show(id){['formview','ok','fail'].forEach(v=>{
+    document.getElementById(v).classList.toggle('show', v===id);
+    if(v==='formview') document.getElementById(v).style.display = id==='formview'?'block':'none';
+  });}
+
+  let cache=null;
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!validate()){
+      form.querySelector('.bad')?.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    const data=Object.fromEntries(new FormData(form).entries());
+    data.lead_type='free_build_application';
+    data.source_path=window.location.pathname;
+    data.acknowledge_cap=document.getElementById('ack').checked;
+    data.submitted_at=new Date().toISOString();
+    cache=data;
+    go.disabled=true; go.textContent='Sending…';
+    try{
+      const res=await fetch(SUBMIT_ENDPOINT,{
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body:JSON.stringify(data)
+      });
+      const result=await res.json().catch(()=>({}));
+      if(!res.ok || !result.ok) throw new Error(result.error||"bad status");
+      show('ok');
+    }catch(err){
+      show('fail');
+    }finally{
+      go.disabled=false; go.textContent='Apply for a Free Build →';
+    }
+  });
+
+  document.getElementById('retry').addEventListener('click',()=>{ show('formview'); form.requestSubmit(); });
+</script>
+</body>
+</html>

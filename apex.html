@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Infrastructure — Rank in Google Maps & AI Search | Brock Misner</title>
+<meta name="description" content="The complete AI Infrastructure system for dominating Google Maps and getting cited by AI search. Built for the GSE 3.0 era — not the citation-package nonsense that stopped working in 2023." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1622;--ink-2:#0A0E16;--panel:#18212F;--field:#1E2838;
+    --line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.14);
+    --amber:#FFB23E;--amber-2:#FFC161;--teal:#38D9B5;--err:#FF6B6B;
+    --text:#EDF1F7;--muted:#94A2B6;--muted-2:#677589;
+    --display:"Space Grotesk",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,monospace;--body:"Inter",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(120% 60% at 50% -5%,rgba(255,178,62,.10),transparent 60%)}
+  .z{position:relative;z-index:1}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px}
+  a{color:inherit}
+  nav{position:sticky;top:0;z-index:30;background:rgba(10,14,22,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .row{max-width:1080px;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-family:var(--display);font-weight:700;font-size:17px}.logo .b{color:var(--amber)}
+  .navcta{background:var(--amber);color:#1a1206;font-family:var(--display);font-weight:700;font-size:13.5px;text-decoration:none;padding:9px 16px;border-radius:8px}
+
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);text-align:center;margin-bottom:18px}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5.2vw,48px);line-height:1.06;letter-spacing:-.025em;text-align:center;margin:0 0 20px}
+  h1 .hi{color:var(--amber)}
+  .hero{padding:64px 0 48px}
+  .dek{font-size:clamp(16px,2.2vw,19px);color:var(--muted);text-align:center;max-width:60ch;margin:0 auto 30px}
+  .dek b{color:var(--text);font-weight:600}
+  .vsl{aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line-2);border-radius:14px;display:grid;place-items:center;margin:0 0 28px;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+  .vsl .play{width:64px;height:64px;border-radius:50%;background:var(--amber);display:grid;place-items:center;color:#1a1206;font-size:22px}
+  .vsl .cap{position:absolute;font-family:var(--mono);font-size:11px;color:var(--muted-2);margin-top:120px}
+  .ctawrap{text-align:center}
+  .btn{font-family:var(--display);font-weight:700;text-decoration:none;border-radius:10px;display:inline-block;cursor:pointer;border:0}
+  .btn.primary{background:var(--amber);color:#1a1206;font-size:17px;padding:16px 30px}.btn.primary:hover{background:var(--amber-2)}
+  .micro{font-family:var(--mono);font-size:12px;color:var(--muted-2);margin-top:12px}
+
+  section{padding:46px 0;border-top:1px solid var(--line)}
+  .k{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+  h2{font-family:var(--display);font-weight:700;font-size:clamp(24px,4vw,34px);line-height:1.12;letter-spacing:-.02em;margin:0 0 18px}
+  p.lead{font-size:17px;color:var(--muted)}p.lead b{color:var(--text);font-weight:600}
+  .red{color:var(--err)}
+
+  .agitate li{font-size:16.5px;color:var(--muted);margin-bottom:12px;list-style:none;padding-left:28px;position:relative}
+  .agitate li::before{content:"✕";position:absolute;left:0;color:var(--err);font-weight:700}
+  .agitate ul{padding:0;margin:0}
+
+  .mech{background:var(--panel);border:1px solid var(--line-2);border-radius:16px;padding:28px}
+  .mech .pill{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);
+    background:rgba(56,217,181,.1);border:1px solid rgba(56,217,181,.3);border-radius:20px;padding:4px 12px;margin-bottom:16px}
+
+  .mods{display:grid;gap:12px}
+  .mod{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+  .mod .n{font-family:var(--mono);font-weight:700;color:var(--amber);font-size:14px}
+  .mod strong{font-family:var(--display);font-size:16.5px;display:block;margin-bottom:3px}
+  .mod span{color:var(--muted);font-size:14.5px}
+
+  .testi{display:grid;gap:14px}
+  .quote{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;padding:18px 20px}
+  .quote p{margin:0 0 10px;font-size:15.5px}
+  .quote .who{font-family:var(--mono);font-size:12px;color:var(--muted-2)}
+
+  .bonuses{display:grid;gap:10px}
+  .bonus{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+  .bonus .tick{color:var(--teal);font-weight:700}
+  .bonus .v{font-family:var(--mono);font-size:13px;color:var(--muted-2);text-decoration:line-through}
+
+  /* price */
+  .pricebox{background:linear-gradient(160deg,#1c130a,#140d06);border:1px solid rgba(255,178,62,.4);border-radius:18px;padding:34px 28px;text-align:center}
+  .pricebox .stack{font-family:var(--mono);font-size:13px;color:var(--muted-2);text-decoration:line-through;margin-bottom:6px}
+  .pricebox .now{font-family:var(--display);font-weight:700;font-size:54px;letter-spacing:-.03em;line-height:1}
+  .pricebox .or{font-family:var(--mono);font-size:13px;color:var(--amber);margin:10px 0 22px}
+  .guarantee{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line-2);border-radius:12px;padding:18px;margin-top:22px;text-align:left}
+  .guarantee .badge{font-size:26px}
+  .guarantee b{font-family:var(--display)}
+
+  .faq details{border-bottom:1px solid var(--line);padding:16px 0}
+  .faq summary{font-family:var(--display);font-weight:600;font-size:16.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--amber);font-weight:700}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{color:var(--muted);margin:12px 0 0;font-size:15px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;text-align:center}
+  footer .links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:12px}
+  footer a{text-decoration:none}.footer a:hover{color:var(--text)}
+  footer .c{font-family:var(--mono);font-size:11px;color:var(--muted-2)}
+  .disc{font-size:12px;color:var(--muted-2);max-width:62ch;margin:14px auto 0;text-align:center}
+</style>
+</head>
+<body>
+
+<nav><div class="row z"><div class="logo">BROCK<span class="b">.</span>MISNER</div><a class="navcta" href="#enroll">Enroll →</a></div></nav>
+
+<header class="hero wrap z">
+  <div class="eyebrow">AI Infrastructure · The Local AI-Search System</div>
+  <h1>Google Maps and AI Overviews are <span class="hi">two different algorithms.</span> Most agencies are still playing the 2019 game.</h1>
+  <p class="dek">AI Infrastructure is the complete system for ranking in the map pack <b>and</b> getting your business cited by AI search — the way the top 1% are already doing it while everyone else watches their rank tracker bleed red.</p>
+  <div class="vsl"><div class="play">▶</div><div class="cap">Embed your VSL here</div></div>
+  <div class="ctawrap">
+    <a class="btn primary" href="#enroll">Get AI Infrastructure</a>
+    <div class="micro">Instant access · 3-pay available · 14-day guarantee</div>
+  </div>
+</header>
+
+<section class="wrap z">
+  <div class="k">Let's be honest</div>
+  <h2>You're here because what used to work just… stopped.</h2>
+  <p class="lead">Rankings are ghosting. Leads are down. And the "gurus" are still trying to sell you citation packages like it's 2018. Here's what's actually happening:</p>
+  <div class="agitate" style="margin-top:22px"><ul>
+    <li>AI Overviews now answer the question before anyone scrolls to your listing.</li>
+    <li>The map pack rewards signals your old SEO checklist never even measured.</li>
+    <li>Your competitors aren't ranking harder — they're ranking on a <b style="color:var(--text)">different surface entirely.</b></li>
+    <li>Every month you wait, the businesses who adapted pull further ahead.</li>
+  </ul></div>
+</section>
+
+<section class="wrap z">
+  <div class="mech">
+    <span class="pill">The mechanism</span>
+    <h2 style="margin-bottom:14px">It's not more work. It's the right surface.</h2>
+    <p class="lead">AI Infrastructure is built around one idea: <b>local search now lives in two places</b> — the transactional pack (Maps, GBP, proximity signals) and the informational layer (AI Overviews, LLM citations, the answer box). Win one and you get traffic. Win both and you become the default. The course shows you exactly how to engineer both, step by step, for any local business.</p>
+  </div>
+</section>
+
+<section class="wrap z">
+  <div class="k">Inside AI Infrastructure</div>
+  <h2>The full build, module by module.</h2>
+  <div class="mods" style="margin-top:22px">
+    <div class="mod"><div class="n">01</div><div><strong>The GSE 3.0 Foundation</strong><span>Why the algorithms split, what each one actually rewards in 2026, and how to read your own diagnostics.</span></div></div>
+    <div class="mod"><div class="n">02</div><div><strong>Map-Pack Domination</strong><span>GBP engineering, proximity signals, review velocity, and the geo-grid method for owning your service area.</span></div></div>
+    <div class="mod"><div class="n">03</div><div><strong>Getting Cited by AI Search</strong><span>Schema, crawl access, llms.txt, and citable content structures that get your business pulled into AI answers.</span></div></div>
+    <div class="mod"><div class="n">04</div><div><strong>The Content &amp; Entity Engine</strong><span>Build topical authority and entity signals that compound — the part that makes rankings stick.</span></div></div>
+    <div class="mod"><div class="n">05</div><div><strong>Advanced Tactics</strong><span>The edge plays the top operators use. Straight talk on what works, what's risky, and where the lines are.</span></div></div>
+    <div class="mod"><div class="n">06</div><div><strong>The Client &amp; Agency Playbook</strong><span>Package it, price it, and deliver it — whether it's your own business or your clients'.</span></div></div>
+  </div>
+</section>
+
+<section class="wrap z">
+  <div class="k">Proof</div>
+  <h2>This isn't theory. It's what I run every day.</h2>
+  <div class="testi" style="margin-top:22px">
+    <div class="quote"><p>"Brock's the only one actually teaching the AI-search side instead of recycling 2019 SEO. Watched our pack rankings climb within weeks of applying module 2."</p><div class="who">— Agency owner, home-services niche</div></div>
+    <div class="quote"><p>"I stopped buying tools and courses years ago. This is the first one that paid for itself before I finished it."</p><div class="who">— Local business owner</div></div>
+  </div>
+  <p class="lead" style="margin-top:18px;font-size:15px;color:var(--muted-2)">Replace these with your real verified testimonials and case-study screenshots before launch.</p>
+</section>
+
+<section class="wrap z">
+  <div class="k">Everything you get</div>
+  <h2>The full stack.</h2>
+  <div class="bonuses" style="margin-top:22px">
+    <div class="bonus"><span class="tick">✓</span><span>AI Infrastructure core curriculum — all 6 modules</span><span class="v">$997</span></div>
+    <div class="bonus"><span class="tick">✓</span><span>The geo-grid tracking template &amp; diagnostics</span><span class="v">$297</span></div>
+    <div class="bonus"><span class="tick">✓</span><span>Schema &amp; llms.txt swipe pack (copy-paste ready)</span><span class="v">$197</span></div>
+    <div class="bonus"><span class="tick">✓</span><span>The agency packaging &amp; pricing playbook</span><span class="v">$497</span></div>
+    <div class="bonus"><span class="tick">✓</span><span>Private updates as the algorithms shift</span><span class="v">$300</span></div>
+  </div>
+</section>
+
+<section class="wrap z" id="enroll">
+  <div class="pricebox">
+    <div class="stack">Total value $2,288</div>
+    <div class="now">$997</div>
+    <div class="or">or 3 payments of $397</div>
+    <a class="btn primary" href="https://brockmisner.podia.com/ai-infrastructure-intelligence-2026" style="font-size:18px;padding:17px 36px">Enroll in AI Infrastructure →</a>
+    <div class="guarantee">
+      <span class="badge">🛡️</span>
+      <div><b>14-day no-questions guarantee.</b> Go through the material. If it's not the clearest, most current local-AI-search system you've seen, email me and get every dollar back. The risk is mine.</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap z faq">
+  <div class="k">Questions</div>
+  <h2>Straight answers.</h2>
+  <details><summary>Is this just rehashed SEO from a few years ago?</summary><p>No. The whole point of AI Infrastructure is that the game changed in 2023. If your other courses are still about citation packages and keyword stuffing, this is the opposite.</p></details>
+  <details><summary>I run an agency. Can I use this for clients?</summary><p>Yes — module 6 is specifically about packaging, pricing, and delivering this for clients. Plenty of students run it as their core service.</p></details>
+  <details><summary>Do I need expensive tools?</summary><p>No. I don't upsell software or bury affiliate links. I'll show you what's worth paying for and what's free.</p></details>
+  <details><summary>How fast will I see results?</summary><p>Leading indicators move in weeks; rankings and leads compound over a couple of months. Anyone promising you #1 in days is lying — and you already know that.</p></details>
+  <details><summary>What if it's not for me?</summary><p>14 days, no questions, full refund. You keep nothing to lose by trying it.</p></details>
+</section>
+
+<section class="wrap z" style="text-align:center">
+  <h2>The businesses who adapt to AI search become the default answer. The rest disappear.</h2>
+  <p class="lead" style="max-width:54ch;margin:0 auto 24px">Pick which side you're on.</p>
+  <a class="btn primary" href="#enroll">Get AI Infrastructure →</a>
+</section>
+
+<footer class="wrap z">
+  <div class="links"><a href="index.html">Home</a><a href="audit.html">Free Audit</a><a href="white-label.html">White-Label</a><a href="https://brockmisner.podia.com/1-hour-consultation">Consultation</a><a href="https://www.youtube.com/channel/UCq-pqoA3GpTEJiJBww7D9Aw" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/brock.misner/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/brock_misner/" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="c">© Brock Misner · AI Search &amp; Local SEO</div>
+  <p class="disc">Earnings disclaimer: results vary and depend on your market, effort, and execution. AI Infrastructure teaches a system; it does not guarantee specific rankings, leads, or income.</p>
+</footer>
+
+</body>
+</html>

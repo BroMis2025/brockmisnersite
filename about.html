@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About Brock Misner — 13 Years in Local & AI Search</title>
+<meta name="description" content="Why I stopped doing 'SEO' the way everyone else still does it — and how I help local businesses win the two algorithms that run search now." />
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0F1622;--ink-2:#0A0E16;--panel:#18212F;--field:#1E2838;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.14);
+    --amber:#FFB23E;--amber-2:#FFC161;--teal:#38D9B5;--text:#EDF1F7;--muted:#94A2B6;--muted-2:#677589;
+    --display:"Space Grotesk",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,monospace;--body:"Inter",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(120% 55% at 50% -5%,rgba(255,178,62,.09),transparent 60%)}
+  .z{position:relative;z-index:1}.wrap{max-width:720px;margin:0 auto;padding:0 22px}a{color:inherit}
+  nav{position:sticky;top:0;z-index:30;background:rgba(10,14,22,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .row{max-width:1080px;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-family:var(--display);font-weight:700;font-size:17px}.logo .b{color:var(--amber)}
+  .navcta{background:var(--amber);color:#1a1206;font-family:var(--display);font-weight:700;font-size:13.5px;text-decoration:none;padding:9px 16px;border-radius:8px}
+
+  .hero{padding:64px 0 40px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,5.4vw,50px);line-height:1.05;letter-spacing:-.025em;margin:0 0 22px}
+  h1 .hi{color:var(--amber)}
+  .portrait{aspect-ratio:16/10;background:var(--panel);border:1px solid var(--line-2);border-radius:16px;overflow:hidden;margin:6px 0 36px;
+    box-shadow:0 26px 50px -28px rgba(0,0,0,.7)}
+  .portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 38%}
+  .body-copy p{font-size:17px;color:#D6DDE8;margin:0 0 20px}
+  .body-copy p b{color:var(--text)}
+  .lead-in{font-size:20px;color:var(--text);font-weight:500;border-left:3px solid var(--amber);padding-left:18px;margin:0 0 28px}
+  .pull{font-family:var(--display);font-weight:700;font-size:clamp(22px,3.6vw,30px);line-height:1.2;letter-spacing:-.02em;color:var(--amber);
+    margin:36px 0;text-align:center}
+  .creds{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0;margin:40px 0}
+  .creds .k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);text-align:center;margin-bottom:20px}
+  .marks{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;opacity:.8}
+  .marks span{font-family:var(--display);font-weight:600;font-size:19px;color:var(--muted)}
+  .roomgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin:0 0 26px}
+  .roomshot{margin:0;overflow:hidden;border:1px solid var(--line-2);border-radius:12px;background:var(--panel);aspect-ratio:4/3}
+  .roomshot.tall{grid-row:span 2;aspect-ratio:auto}
+  .roomshot img{width:100%;height:100%;display:block;object-fit:cover}
+  @media(max-width:620px){.roomgrid{grid-template-columns:1fr}.roomshot.tall{grid-row:auto;aspect-ratio:4/3}}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px;text-align:center}
+  @media(max-width:600px){.facts{grid-template-columns:1fr}}
+  .fact .n{font-family:var(--display);font-weight:700;font-size:30px;color:var(--amber);letter-spacing:-.02em}
+  .fact .l{font-size:13px;color:var(--muted);margin-top:3px}
+
+  .cta{background:linear-gradient(160deg,#1c130a,#140d06);border:1px solid rgba(255,178,62,.35);border-radius:18px;padding:36px 28px;text-align:center;margin:10px 0 70px}
+  .cta h2{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-.02em;margin:0 0 10px}
+  .cta p{color:var(--muted);max-width:46ch;margin:0 auto 22px}
+  .btn{font-family:var(--display);font-weight:700;text-decoration:none;border-radius:10px;display:inline-block;background:var(--amber);color:#1a1206;font-size:16px;padding:15px 26px}
+  .btn:hover{background:var(--amber-2)}
+  footer{border-top:1px solid var(--line);padding:30px 0;text-align:center}
+  footer .links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:12px}
+  footer a{text-decoration:none}footer .c{font-family:var(--mono);font-size:11px;color:var(--muted-2)}
+</style>
+</head>
+<body>
+<nav><div class="row z"><div class="logo">BROCK<span class="b">.</span>MISNER</div><a class="navcta" href="audit.html">Free Audit →</a></div></nav>
+
+<header class="hero wrap z">
+  <div class="eyebrow">About</div>
+  <h1>I've watched local search reinvent itself <span class="hi">three times.</span> Most agencies missed the last one.</h1>
+  <div class="portrait">
+    <img src="assets/authority/brock-speaking-workshop.jpg" alt="Brock Misner speaking at an SEO and marketing workshop">
+  </div>
+</header>
+
+<article class="wrap z body-copy">
+  <p class="lead-in">For 13+ years I've done one thing: get local businesses found by the people searching for them. The "how" has changed completely. The goal never has.</p>
+
+  <p>I started back when local SEO meant citations, directories, and gaming a map pack that barely moved. I rode the mobile shift, the review economy, the proximity era. <b>Each time the algorithm changed, half the industry kept selling the old playbook</b> — and their clients quietly disappeared from the results.</p>
+
+  <p>Then 2023 happened. AI Overviews. Answer engines. Customers who stopped scrolling and started asking. And right on cue, most of the industry did what it always does: pretended nothing changed and kept selling 2019.</p>
+
+  <p class="pull">"Search didn't get harder. It split in two. You just have to win both halves."</p>
+
+  <p>That's the whole thing I do now. Maps and the pack on one side — proximity, GBP, reviews, the transactional stuff. AI search and citations on the other — schema, crawl access, the content structures that get a business pulled into an answer. Two different algorithms, one system to win them both. I run it for clients, I teach it in <a href="apex.html" style="color:var(--amber)">AI Infrastructure</a>, and I white-label it for agencies who don't want to build it from scratch.</p>
+
+  <p>I'm not a guru. I don't sell tools I get kickbacks on, and I won't promise you #1 by Friday — you've heard that pitch and you know it's a lie. <b>What I do is tell you the truth about where search is going and then build the thing that wins there.</b></p>
+
+  <p>The turning point was watching clients show "better rankings" while getting fewer leads. That should not happen, so I went on an eight-month journey to find out what was actually going on. I tested 12+ keyword trackers, compared live map results phone by phone, and hired a former Google engineer to help me understand the system underneath the dashboard noise. What I found was uncomfortable: there is no single ranking anymore. You cannot own a map-pack position the way agencies still sell it, because the algorithm renders in real time. Two phones, same location, same keyword, two different results. How do you own a position that gets recalculated a thousand times a day?</p>
+
+  <div class="creds">
+    <div class="k">Seen in SEO and marketing rooms</div>
+    <div class="roomgrid">
+      <figure class="roomshot tall">
+        <img src="assets/authority/brock-seo-event-networking.jpg" alt="Brock Misner at an SEO event with attendees" loading="lazy" decoding="async">
+      </figure>
+      <figure class="roomshot">
+        <img src="assets/authority/brock-speaking-stick-parameters.jpg" alt="Brock Misner presenting technical SEO strategy" loading="lazy" decoding="async">
+      </figure>
+      <figure class="roomshot">
+        <img src="assets/authority/brock-panel-seo-marketing.jpg" alt="Brock Misner on an SEO and marketing panel" loading="lazy" decoding="async">
+      </figure>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="n">13+</div><div class="l">years in local search</div></div>
+      <div class="fact"><div class="n">Speaker</div><div class="l">at marketing &amp; SEO conferences</div></div>
+      <div class="fact"><div class="n">GSE 3.0</div><div class="l">the era I build for</div></div>
+    </div>
+  </div>
+
+  <p>If your rankings are slipping and you can't figure out why, it's probably not your effort — it's that you're optimizing for a version of search that's already gone. Let's fix that.</p>
+</article>
+
+<section class="wrap z">
+  <div class="cta">
+    <h2>See where you actually stand.</h2>
+    <p>Free AI Search Visibility Audit — the same diagnostic I run before taking on any client.</p>
+    <a class="btn" href="audit.html">Run my free audit →</a>
+  </div>
+</section>
+
+<footer class="wrap z">
+  <div class="links"><a href="index.html">Home</a><a href="apex.html">AI Infrastructure</a><a href="white-label.html">White-Label</a><a href="audit.html">Free Audit</a><a href="https://brockmisner.podia.com/1-hour-consultation">Consultation</a><a href="https://www.youtube.com/channel/UCq-pqoA3GpTEJiJBww7D9Aw" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/brock.misner/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/brock_misner/" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="c">© Brock Misner · AI Search &amp; Local SEO</div>
+</footer>
+</body>
+</html>
